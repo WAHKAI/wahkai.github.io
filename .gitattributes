@@ -1,0 +1,32 @@
+# 統一換行符：Windows 上 Git 預設 core.autocrlf=true，
+# 會把 LF 檔在 checkout 時改寫成 CRLF，導致整檔變成「假改動」。
+# 這裡明確指定 LF，覆蓋 autocrlf，任何平台檢出都一致。
+* text=auto eol=lf
+
+# 明確標成文字（不用自動偵測），否則含大量非 ASCII 的阿拉伯文頁
+# 會被 git 誤判成 binary，換行正規化直接跳過。
+*.html  text eol=lf
+*.htm   text eol=lf
+*.css   text eol=lf
+*.js    text eol=lf
+*.mjs   text eol=lf
+*.xml   text eol=lf
+*.txt   text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+*.svg   text eol=lf
+
+# 二進位資源：不要做任何換行轉換
+*.webp  binary
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.gif   binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.pdf   binary
+*.psd   binary
+*.zip   binary
