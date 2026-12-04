@@ -1,21 +1,20 @@
-/* ==========================================================================
-   LAYER 2 / 4 - BASE
-   Reset + typography + layout primitives
-   --------------------------------------------------------------------------
-   Verbatim copy of the original main.css lines 1-617. Rule order is unchanged,
-   so the cascade behaves exactly as before the split.
 
-   Contents: Reset | Basic | Container | Row | Reusable
 
-   [Round 29] The Google Fonts @import that used to sit on line 11 has been
-   moved to a <link rel="preconnect"> + <link rel="stylesheet"> pair in the
-   document head. An @import inside a stylesheet cannot start until base.css
-   itself has downloaded AND been parsed, which serialised the chain:
-   html -> base.css -> googleapis CSS -> gstatic woff2. A head <link> with
-   preconnect starts the same request in parallel with the other CSS layers
-   and removes one full round trip. The font requested is unchanged
-   (Inter 300/400/500/600, swap), so every text metric is untouched.
-   ========================================================================== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 html,
@@ -164,8 +163,8 @@ textarea {
 	appearance: none;
 }
 
-/* Form controls do not inherit type by default, which left every button and
-   input rendering in Arial while the rest of the page used Inter. */
+
+
 input,
 select,
 textarea,
@@ -173,7 +172,7 @@ button {
 	font: inherit;
 }
 
-/* Basic */
+
 
 html {
 	box-sizing: border-box;
@@ -189,13 +188,13 @@ body {
 	font-size: var(--fs-base);
 	background-color: var(--c-border-4);
 
-	/* 核心修改：首选 Inter 字体，其次调用苹果系统原生字体，最后是常规无衬线 */
+	
 	font-family: var(--font-sans);
 
-	/* 建议：将原本带点绿色的浅灰 (var(--c-hex-878e83)) 改为深灰 (var(--c-text-5))，苹果官网正文通常是高对比度的深灰色，阅读体验更好 */
+	
 	color: var(--c-text-5);
 
-	/* 注意：这里我删除了 letter-spacing: -1px; 让正文呼吸感更强，更像苹果官网 */
+	
 }
 
 h1,
@@ -206,28 +205,27 @@ h4 {
 	font-weight: normal;
 }
 
-
 h2 {
 	font-size: var(--fs-lg);
-	/* 苹果的大标题通常比较有视觉张力，推荐放大到 2em */
+	
 	font-weight: 600;
-	/* 半粗体 (Semi-bold)，增加标题的分量感 */
+	
 	color: var(--c-text-1);
-	/* 苹果官方最爱用的经典深灰色，比纯黑更有呼吸感 */
+	
 	letter-spacing: -0.02em;
-	/* 极微弱的负字距，让英文字母看起来更紧凑高级，去除原本粗暴的 -1px */
+	
 	margin-bottom: 0.8em;
-	/* 增加标题和下方正文的留白距离（呼吸感） */
+	
 	line-height: 1.2;
-	/* 确保标题换行时行距紧凑 */
+	
 }
 
-/* ========================================= */
-/* 缩小主内容区标题与下方内容之间的间距           */
-/* ========================================= */
+
+
+
 
 #main section h2 {
-	/* 强行缩小底部的外边距。你可以将 10px 改为 5px 甚至 0 来看看哪个效果最紧凑 */
+	
 	margin-bottom: 10px !important;
 }
 
@@ -261,8 +259,6 @@ strong {
 
 
 
-
-
 ul {
 	padding: 0.25em 0 0 0;
 }
@@ -290,22 +286,22 @@ article:last-child {
 	margin-bottom: 0;
 }
 
-/* Container */
+
 
 .container {
     margin: 0 auto;
-    width: var(--shell-w);       /* 版心：隨視口 1200 → 1600，兩側各留 60px */
-    min-width: var(--shell-w);   /* 下限仍是 1200px（clamp 的底） */
-    max-width: none;     /* 上限由 clamp 控制（1600px） */
+    width: var(--shell-w);       
+    min-width: var(--shell-w);   
+    max-width: none;     
 }
 
-/* 給 body 也加上最小寬度，防止背景圖變形 */
+
 body {
     min-width: 1200px;
-    overflow-x: auto; /* 允許橫向滑動 */
 }
 
-/* Row */
+
+
 
 .row {
 	display: flex;
@@ -317,26 +313,6 @@ body {
 .row>* {
 	box-sizing: border-box;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -399,15 +375,6 @@ body {
 
 
 
-
-
-
-
-
-
-
-
-
 .row {
 	margin-top: -50px;
 	margin-left: -50px;
@@ -438,7 +405,6 @@ body {
 
 
 
-/* Reusable */
 
 
 
@@ -448,18 +414,6 @@ body {
 
 
 
-
-
-
-
-
-
-
-
-
-
-/* Primary button. Part of the shared button system: one radius, one weight,
-   one motion across every button on the page (see components.css). */
 .button {
 	display: inline-block;
 	padding: var(--sp-3) var(--sp-4);
@@ -477,39 +431,39 @@ body {
 	background-color: var(--c-primary-hover);
 }
 
-/* ==========================================================================
-   【R114】Banner 首屏防跳（must stay in BASE, not components）
-   --------------------------------------------------------------------------
-   Why here: this file is linked before components.css, and the symptom is a
-   race — when components.css arrives late (cold cache, slow link), the banner
-   is briefly laid out by these base rules alone.
 
-   Without the block below, at 1440×1000 the banner was measured at 2978px and
-   then snapped to 550px the moment components.css landed. In that instant the
-   image's paint lags the new box and a thin strip of the background shows
-   along the bottom edge of banner 1 — which is the intermittent dark line.
 
-   What was wrong, in order of contribution:
-     1. `.slide img` had width:100% only. The height="779" presentational hint
-        therefore set a hard 779px, and object-fit did not exist yet — every
-        image was stretched to 1440×779.
-     2. `.slider-container` was display:block, so the three slides stacked
-        vertically instead of forming a row.
-     3. The prev/next buttons were still position:static, adding 22px each.
-   Net: 3 × 779 = 2337 + chrome ≈ 2978px.
 
-   The rules are deliberately inert once components.css loads — every value
-   here is then overridden by an equal or stronger rule, and the final heights
-   are identical. !important on the image height is what beats
-   `.slide img { height:100% }`, and both resolve to the same 550px.
-   ========================================================================== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #banner-slider {
 	aspect-ratio: 2040 / 779;
 }
 
-/* The template's .container carries padding and a max-width. Until components.css
-   neutralises it, the banner is inset ~46px wider than its own box, so the image
-   (width:100% of the padded box) never matches the banner height. */
+
+
+
 #banner-wrapper > .container {
 	width: 100%;
 	max-width: none;
@@ -535,8 +489,8 @@ body {
 	object-fit: cover;
 }
 
-/* The caption layer is position:absolute only in components.css. Until then it
-   is a block and its four lines of copy add ~157px to each slide. */
+
+
 #banner-slider .slide-layer {
 	position: absolute;
 	inset: 0;
@@ -548,4 +502,31 @@ body {
 
 #banner-slider .slider-dots {
 	position: absolute;
+}
+
+
+
+
+html {
+	scrollbar-width: thin;
+	scrollbar-color: #c9ccd4 #ffffff;
+}
+
+html::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+html::-webkit-scrollbar-track {
+	background: #ffffff;
+}
+
+html::-webkit-scrollbar-thumb {
+	background: #c9ccd4;
+	border: 3px solid #ffffff;
+	border-radius: 8px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+	background: #a8adb8;
 }

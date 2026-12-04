@@ -1,6 +1,6 @@
-/* R190 — device routing for the static Jekyll site.
-   Phone => /m/... ; tablet and desktop => existing desktop pages.
-   Override with ?mobile=1 or ?desktop=1 (stored for the session). */
+
+
+
 (function () {
   "use strict";
 
@@ -13,7 +13,7 @@
     "index-es.html": "es.html",
     "index-fr.html": "fr.html",
     "index-ru.html": "ru.html",
-    "index-ja.html": "ja.html",
+    "index-pt.html": "pt.html",
     "index-malay.html": "ms.html",
     "index-arabic.html": "ar.html",
     "privacy-policy.html": "privacy.html",
@@ -26,8 +26,8 @@
     "duffel-tote-sling-bags-fr.html": "duffel-tote-sling-fr.html",
     "backpack-oem-ru.html": "backpack-oem-ru.html",
     "duffel-tote-sling-bags-ru.html": "duffel-tote-sling-ru.html",
-    "backpack-oem-ja.html": "backpack-oem-ja.html",
-    "duffel-tote-sling-bags-ja.html": "duffel-tote-sling-ja.html",
+    "backpack-oem-pt.html": "backpack-oem-pt.html",
+    "duffel-tote-sling-bags-pt.html": "duffel-tote-sling-pt.html",
     "backpack-oem-ms.html": "backpack-oem-ms.html",
     "duffel-tote-sling-bags-ms.html": "duffel-tote-sling-ms.html",
     "backpack-oem-ar.html": "backpack-oem-ar.html",

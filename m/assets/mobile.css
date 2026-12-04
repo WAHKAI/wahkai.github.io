@@ -1,15 +1,15 @@
-/* ==========================================================================
-   SANDA mobile — visual drafts 1 / 2 / 3
-   --------------------------------------------------------------------------
-   ONE markup, THREE visual languages. Every page sets html[data-draft="N"];
-   all layout, typography and component geometry live here in the shared base,
-   and only the surface language changes between drafts. That makes the
-   comparison honest: same content, same IA, same order, different skin.
 
-   Direction A (task-first), English only, 390px reference width.
-   ========================================================================== */
 
-/* ---- 1. Soft surface — the desktop neumorphism translated to a phone ----- */
+
+
+
+
+
+
+
+
+
+
 html[data-draft="1"] {
 	--m-bg:#eaf0f8;
 	--m-surface:#eaf0f8;
@@ -32,7 +32,7 @@ html[data-draft="1"] {
 	--m-sheet:#1b2640;
 }
 
-/* ---- 2. Crisp white — flat, bordered, type-led -------------------------- */
+
 html[data-draft="2"] {
 	--m-bg:#ffffff;
 	--m-surface:#ffffff;
@@ -55,7 +55,7 @@ html[data-draft="2"] {
 	--m-sheet:#16213a;
 }
 
-/* ---- 3. Dark-led — deep ink hero, light editorial body ------------------ */
+
 html[data-draft="3"] {
 	--m-bg:#f4f7fb;
 	--m-surface:#ffffff;
@@ -92,7 +92,7 @@ button,input,textarea { font:inherit; color:inherit; }
 button { cursor:pointer; }
 ::-webkit-scrollbar { height:0; width:0; }
 
-/* ---- Header + drawer ---------------------------------------------------- */
+
 .m-head {
 	position:sticky; top:0; z-index:40;
 	display:flex; align-items:center; justify-content:space-between;
@@ -131,7 +131,7 @@ button { cursor:pointer; }
 .m-dgroup a i { font-style:normal; color:var(--m-ink-3); font-size:18px; line-height:1; }
 .m-drawer .m-drawer-cta { display:block; text-align:center; margin-top:20px; padding:13px; border-radius:var(--m-radius-sm); background:var(--m-accent); color:#fff; font-weight:600; border:0; }
 
-/* ---- Hero --------------------------------------------------------------- */
+
 .m-hero { padding:0 0 24px; background:var(--m-hero-bg); color:var(--m-hero-ink); }
 .m-hero-top { position:relative; overflow:hidden; padding:30px 16px 24px; }
 .m-kicker { margin:0 0 10px; font-size:11px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; opacity:.68; }
@@ -146,7 +146,7 @@ button { cursor:pointer; }
 .m-btn-ghost { flex:1; border:1px solid currentColor; background:var(--m-bg); opacity:1; }
 .m-photo { margin:0 16px; border-radius:var(--m-radius); overflow:hidden; aspect-ratio:4/3; box-shadow:var(--m-shadow); }
 .m-photo img { width:100%; height:100%; object-fit:cover; object-position:center; }
-/* 1 — stats: a continuous marquee, 3 cards visible, all 7 figures looping */
+
 .m-stats { margin:16px 16px 0; padding:6px 0 10px; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%); }
 .m-stats-track { display:flex; width:max-content; animation:m-stat-scroll 34s linear infinite; will-change:transform; }
 @keyframes m-stat-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
@@ -154,25 +154,25 @@ button { cursor:pointer; }
 .m-stat b { display:block; font-size:22px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; color:var(--m-accent); }
 .m-stat b small { font-size:11px; font-weight:600; margin-left:1px; }
 .m-stat span { display:block; margin-top:2px; font-size:10.5px; color:var(--m-ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-/* (stats indicator dots removed in revision 3 — continuous marquee) */
 
-/* ---- Sections ----------------------------------------------------------- */
+
+
 .m-sec { padding:30px 16px; border-bottom:1px solid var(--m-line); }
 .m-sec:last-of-type { border-bottom:0; }
-/* 3 — product section: tighter top/bottom rhythm */
+
 .m-sec-products { padding-top:24px; padding-bottom:24px; }
 .m-sec h2 { position:relative; margin:0 0 6px; padding-bottom:9px; font-size:var(--m-h2); line-height:1.2; font-weight:var(--m-hweight); letter-spacing:var(--m-track); text-wrap:balance; overflow-wrap:break-word; }
 .m-sec h2::after { content:''; position:absolute; left:0; bottom:0; width:30px; height:3px; border-radius:2px; background:var(--m-accent); }
 .m-close h2 { text-wrap:balance; overflow-wrap:break-word; }
 .m-sub { margin:0 0 18px; font-size:13.5px; line-height:1.55; color:var(--m-ink-2); }
 
-/* Horizontal category chips */
+
 .m-chips { display:flex; gap:7px; overflow-x:auto; scroll-snap-type:x proximity; scroll-behavior:smooth; padding-bottom:4px; margin-bottom:10px; }
 .m-chips.is-hinting { scroll-snap-type:none; }
 .m-chip { flex:0 0 auto; scroll-snap-align:start; display:inline-flex; align-items:center; min-height:44px; padding:0 15px; border-radius:99px; border:1px solid var(--m-line); background:var(--m-surface); font-size:12.5px; box-shadow:var(--m-shadow-sm); }
 .m-chip.is-on { background:var(--m-accent); color:#fff; border-color:transparent; }
 
-/* Product grid */
+
 .m-products { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:8px; }
 .m-pcard { background:var(--m-surface); border:1px solid var(--m-line); border-radius:var(--m-radius); overflow:hidden; box-shadow:var(--m-shadow-sm); }
 .m-pcard .ph { position:relative; height:0; padding-bottom:78%; background:var(--m-surface-2); }
@@ -182,7 +182,7 @@ button { cursor:pointer; }
 .m-pcard span { display:block; margin-top:2px; font-size:11px; color:var(--m-ink-3); }
 .m-more { display:grid; place-items:center; min-height:44px; margin-top:16px; padding:10px; text-align:center; border:1px solid var(--m-line); border-radius:var(--m-radius-sm); background:var(--m-surface); color:var(--m-accent); font-size:13px; font-weight:600; box-shadow:var(--m-shadow-sm); }
 
-/* Accordion list — FAQ only from revision 2 onward */
+
 .m-acc { border-top:1px solid var(--m-line); }
 .m-acc details { border-bottom:1px solid var(--m-line); }
 .m-acc summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 2px; font-size:14px; font-weight:600; cursor:pointer; }
@@ -196,7 +196,7 @@ button { cursor:pointer; }
 .m-acc .body strong { color:var(--m-accent); font-weight:700; }
 .m-acc .qnum { color:var(--m-accent); font-size:11px; font-weight:700; margin-right:8px; }
 
-/* 4 — Core Services: always expanded, compact, key phrases emphasised */
+
 .m-svc-list { border-top:1px solid var(--m-line); }
 .m-svc { padding:8px 0 9px; border-bottom:1px solid var(--m-line); }
 .m-svc .sh { position:relative; padding-left:13px; font-size:13.5px; line-height:1.3; font-weight:600; color:var(--m-ink); }
@@ -204,26 +204,26 @@ button { cursor:pointer; }
 .m-svc .sb { padding-left:13px; margin-top:1px; font-size:12.5px; line-height:1.45; color:var(--m-ink-2); }
 .m-svc .sb strong { color:var(--m-accent); font-weight:700; }
 
-/* Section eyebrow + closing statement */
+
 .m-eye { display:block; margin:0 0 8px; font-size:10.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--m-accent); }
 .m-quote-band { margin:0 0 18px; padding:18px; border-radius:var(--m-radius); background:var(--m-surface); border:1px solid var(--m-line); box-shadow:var(--m-shadow-sm); }
 .m-quote-band p { margin:0; font-size:13.5px; line-height:1.6; color:var(--m-ink-2); }
 .m-quote-band a { color:var(--m-accent); font-weight:600; }
 
-/* 6 — About: a deep-ink closing band with light type */
+
 .m-close { padding:32px 16px 36px; border-top:0; background:#1b2640; }
 .m-about-card { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
 .m-about-card .m-eye { margin-bottom:10px; color:#9cc0ff; }
 .m-about-card h2 { margin:0 0 10px; font-size:var(--m-h2); line-height:1.2; font-weight:var(--m-hweight); letter-spacing:var(--m-track); color:#ffffff; }
 .m-about-card p { margin:0; font-size:13.5px; line-height:1.62; color:rgba(255,255,255,.80); }
 
-/* 4 — customization steps: snake flow, two per row with connecting arrows */
+
 .m-flow { display:flex; flex-direction:column; }
 .m-frow { display:grid; grid-template-columns:1fr 24px 1fr; align-items:stretch; }
 .m-fcard { display:flex; align-items:center; gap:8px; padding:8px 10px; min-height:44px; background:var(--m-surface); border:1px solid var(--m-line); border-radius:var(--m-radius-sm); box-shadow:var(--m-shadow-sm); }
 .m-fcard .sn { flex:0 0 22px; width:22px; height:22px; display:grid; place-items:center; border-radius:50%; background:var(--m-accent); color:#fff; font-size:11px; font-weight:700; }
 .m-fcard .st { font-size:12px; font-weight:600; line-height:1.2; }
-/* horizontal connector */
+
 .m-fh { position:relative; }
 .m-fh::before { content:''; position:absolute; top:50%; height:2px; margin-top:-1px; background:var(--m-accent); border-radius:2px; }
 .m-fh::after { content:''; position:absolute; top:50%; margin-top:-4px; border-top:4px solid transparent; border-bottom:4px solid transparent; }
@@ -231,7 +231,7 @@ button { cursor:pointer; }
 .m-fh.r::after { right:2px; border-left:7px solid var(--m-accent); }
 .m-fh.l::before { right:2px; left:9px; }
 .m-fh.l::after { left:2px; border-right:7px solid var(--m-accent); }
-/* vertical connector */
+
 .m-fv { display:grid; grid-template-columns:1fr 1fr; height:14px; }
 .m-fdown { position:relative; }
 .m-fdown::before { content:''; position:absolute; left:50%; top:1px; bottom:8px; width:2px; margin-left:-1px; background:var(--m-accent); border-radius:2px; }
@@ -240,7 +240,7 @@ button { cursor:pointer; }
 .m-fdown.l { grid-column:1; }
 .m-spec { margin:14px 0 0; font-size:11.5px; line-height:1.55; color:var(--m-ink-3); }
 
-/* 5 — craft-option wall: three dense, auto-scrolling rows of real thumbs */
+
 .m-craft-legend { display:flex; flex-wrap:nowrap; gap:5px; margin-top:18px; overflow-x:auto; padding-bottom:2px; }
 .m-craft-legend span { flex:0 0 auto; padding:5px 8px; border:1px solid var(--m-line); border-radius:99px; background:var(--m-surface); font-size:9px; color:var(--m-ink-2); box-shadow:var(--m-shadow-sm); white-space:nowrap; }
 .m-craft-legend b { color:var(--m-accent); font-weight:700; margin-right:2px; }
@@ -255,7 +255,7 @@ button { cursor:pointer; }
 .m-craft img { width:100%; height:100%; object-fit:cover; }
 .m-craft i { position:absolute; left:0; right:0; bottom:0; padding:1px 0; font-style:normal; font-size:7.5px; line-height:1.2; text-align:center; color:#fff; background:rgba(16,26,48,.72); }
 
-/* 6 — Factory Tour: all 15 steps in one static 3-column grid */
+
 .m-factory-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px 8px; }
 .m-fcell { margin:0; min-width:0; }
 .m-fcell .fi { position:relative; aspect-ratio:1; border-radius:var(--m-radius-sm); overflow:hidden; background:var(--m-surface-2); border:1px solid var(--m-line); box-shadow:var(--m-shadow-sm); }
@@ -263,9 +263,9 @@ button { cursor:pointer; }
 .m-fcell .fn { position:absolute; top:5px; left:5px; min-width:20px; padding:2px 4px; border-radius:5px; background:rgba(30,86,232,.94); color:#fff; font-size:9px; font-weight:700; text-align:center; letter-spacing:.02em; }
 .m-fcell figcaption { margin-top:5px; font-size:10px; line-height:1.3; color:var(--m-ink-2); text-align:center; }
 
-/* 8 — Canton Fair status card + all 12 past-show photos */
+
 .m-fair { position:relative; overflow:hidden; margin:4px 0 16px; padding:18px 16px 20px; border-radius:var(--m-radius); background:#ffffff; border:1px solid var(--m-line); box-shadow:0 4px 16px rgba(20,32,60,.07); }
-/* top accent bar removed — it read as a stray blue smear above the card */
+
 .m-fair-top { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
 .m-fair-badge { padding:5px 11px; border-radius:99px; background:var(--m-accent); color:#fff; font-size:10px; font-weight:700; letter-spacing:.05em; }
 .m-fair-status { padding:4px 8px; border-radius:99px; border:1px solid var(--m-line); color:var(--m-ink-3); font-size:9px; font-weight:700; letter-spacing:.1em; }
@@ -282,14 +282,14 @@ button { cursor:pointer; }
 .m-ex { aspect-ratio:1; border-radius:var(--m-radius-sm); overflow:hidden; border:1px solid var(--m-line); background:var(--m-surface-2); box-shadow:var(--m-shadow-sm); }
 .m-ex img { width:100%; height:100%; object-fit:cover; }
 
-/* Numbered value list */
+
 .m-val { display:flex; flex-direction:column; gap:9px; }
 .m-val .v { display:flex; gap:12px; padding:13px 14px; background:var(--m-surface); border:1px solid var(--m-line); border-radius:var(--m-radius); box-shadow:var(--m-shadow-sm); }
 .m-val .vk { flex:0 0 58px; font-size:12px; font-weight:700; color:var(--m-accent); line-height:1.3; }
 .m-val .vt b { display:block; font-size:13.5px; }
 .m-val .vt span { display:block; margin-top:3px; font-size:12px; line-height:1.5; color:var(--m-ink-2); }
 
-/* Quote form */
+
 .m-form { display:flex; flex-direction:column; gap:10px; }
 .m-form input, .m-form textarea {
 	width:100%; padding:13px 14px; font-size:16px;
@@ -301,7 +301,7 @@ button { cursor:pointer; }
 .m-form button { margin-top:2px; min-height:50px; border:0; border-radius:var(--m-radius-sm); background:var(--m-accent); color:#fff; font-size:15px; font-weight:600; }
 .m-note { margin:10px 0 0; font-size:11.5px; color:var(--m-ink-3); line-height:1.5; }
 
-/* Footer */
+
 .m-foot { padding:26px 16px 12px; background:var(--m-surface-2); font-size:12px; line-height:1.65; color:var(--m-ink-2); }
 .m-foot b { display:block; color:var(--m-ink); font-size:12.5px; margin-bottom:6px; }
 .m-foot p { margin:0 0 16px; }
@@ -309,7 +309,7 @@ button { cursor:pointer; }
 .m-foot .links a { color:var(--m-accent); }
 .m-foot .copy { margin-top:16px; color:var(--m-ink-3); font-size:11px; }
 
-/* ---- Sticky contact bar: four channel icons + showroom cup, bottoms aligned */
+
 .m-bar {
 	position:fixed; left:0; right:0; bottom:0; z-index:50;
 	display:flex; align-items:center;
@@ -321,8 +321,8 @@ button { cursor:pointer; }
 .m-bar .soc { flex:0 0 auto; width:48px; height:48px; border-radius:50%; background:var(--m-surface); border:1px solid var(--m-line); box-shadow:var(--m-shadow-sm); display:grid; place-items:center; color:var(--m-accent); }
 .m-bar .soc .ic { width:21px; height:21px; fill:currentColor; }
 
-/* ---- Coffee cup → bottom sheet ------------------------------------------ */
-/* 7 — showroom trigger: a bigger bare cup, bottom-aligned inside the bar */
+
+
 .m-cup {
 	position:absolute; right:16px; bottom:calc(-5px + env(safe-area-inset-bottom));
 	width:101px; height:101px; display:grid; place-items:center;
@@ -371,7 +371,7 @@ button { cursor:pointer; }
 .m-sheet .scta { display:block; padding:14px; border-radius:10px; background:#2a63f0; color:#fff; text-align:center; font-size:14px; font-weight:600; }
 .m-sheet .sclose { display:block; width:100%; min-height:44px; margin-top:8px; padding:8px; background:transparent; border:0; color:rgba(255,255,255,.7); font-size:13px; }
 
-/* ---- Language sheet ----------------------------------------------------- */
+
 .m-lang-scrim { position:fixed; inset:0; z-index:69; background:rgba(10,18,36,.48); opacity:0; pointer-events:none; transition:opacity .3s ease; }
 .m-lang-scrim.is-open { opacity:1; pointer-events:auto; }
 .m-lang-sheet { position:fixed; left:0; right:0; bottom:0; z-index:70; background:var(--m-surface); border-radius:20px 20px 0 0; padding:8px 20px calc(20px + env(safe-area-inset-bottom)); transform:translateY(105%); transition:transform .3s cubic-bezier(.25,.8,.25,1); box-shadow:0 -12px 34px rgba(20,32,60,.22); max-height:80vh; overflow-y:auto; }
@@ -384,13 +384,13 @@ button { cursor:pointer; }
 .m-lang-sheet li a[aria-current="true"] { color:var(--m-accent); font-weight:700; }
 .m-lang-sheet li a[aria-current="true"]::after { content:'✓'; font-weight:700; }
 
-/* ---- Per-draft signature details ---------------------------------------- */
-/* 1 — soft surface: a gentle light pool behind the hero, raised everywhere */
+
+
 html[data-draft="1"] .m-hero {
 	background-image:radial-gradient(120% 70% at 82% -8%, rgba(255,255,255,.9), transparent 68%);
 }
-/* 2 — the pegboard product wall as a faded hero backdrop, right-aligned, with
-   a left-to-right scrim so the headline stays crisp while bags show through */
+
+
 html[data-draft="1"] .m-hero-top::before {
 	content:''; position:absolute; inset:0; z-index:0;
 	background:url(../../images/banner/banner2.webp) right center / cover no-repeat;
@@ -403,11 +403,11 @@ html[data-draft="1"] .m-hero-top::after {
 html[data-draft="1"] .m-hero-top > * { position:relative; z-index:2; }
 html[data-draft="1"] .m-sec h2 { font-weight:600; }
 html[data-draft="1"] .m-chip.is-on { box-shadow:inset 0 1px 3px rgba(10,30,80,.22); }
-/* 2 — card surface: same-surface neumorphic, no white fill */
+
 html[data-draft="1"] .m-stat { background:var(--m-surface); border-color:transparent; box-shadow:var(--m-shadow-sm); }
 html[data-draft="1"] .m-fair { background:var(--m-surface); border-color:transparent; box-shadow:var(--m-shadow); }
 
-/* 2 — crisp white: blue rule over every heading, square corners, hard type */
+
 html[data-draft="2"] .m-sec h2::before,
 html[data-draft="2"] .m-close h2::before {
 	content:''; display:block; width:26px; height:3px; margin-bottom:12px; background:var(--m-accent);
@@ -422,7 +422,7 @@ html[data-draft="2"] .m-chip.is-on { border-radius:2px; }
 html[data-draft="2"] .m-pcard, html[data-draft="2"] .m-pillrow span { border-radius:2px; }
 html[data-draft="2"] .m-bar .primary, html[data-draft="2"] .m-bar .second { border-radius:2px; }
 
-/* 3 — dark-led: blue accent bar on the hero, editorial light body, dark close */
+
 html[data-draft="3"] .m-hero { position:relative; padding-top:34px; }
 html[data-draft="3"] .m-hero::before {
 	content:''; position:absolute; inset:0 0 auto; height:3px;
@@ -438,7 +438,7 @@ html[data-draft="3"] .m-close p { color:rgba(255,255,255,.78); }
 html[data-draft="3"] .m-close p a { color:#9cc0ff; }
 html[data-draft="3"] .m-quote-band { border-left:3px solid var(--m-accent); }
 
-/* ---- Legacy styles: kept only so archived drafts 2 / 3 still render ------ */
+
 .m-rail { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px; }
 .m-step { flex:0 0 78%; scroll-snap-align:start; background:var(--m-surface); border:1px solid var(--m-line); border-radius:var(--m-radius); overflow:hidden; box-shadow:var(--m-shadow-sm); }
 .m-step img { width:100%; aspect-ratio:16/10; object-fit:cover; background:var(--m-surface-2); }
@@ -465,7 +465,7 @@ html[data-draft="3"] .m-quote-band { border-left:3px solid var(--m-accent); }
 	.m-craft-row { overflow-x:auto; }
 	.m-cup .cupbubble { animation:none !important; opacity:1; }
 }
-/* Screenshot / automated-review mode: freeze all movement without changing layout */
+
 body.m-static .m-stats-track { animation:none !important; }
 body.m-static .m-craft-track { animation-play-state:paused !important; }
 body.m-static .m-chips { scroll-snap-type:none !important; }
